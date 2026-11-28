@@ -1,0 +1,9 @@
+age_group,fraud_reports_with_age,percent_reporting_loss,median_loss_usd,total_loss_million_usd
+19 and Under,30330,51,189,55
+20-29,155346,44,417,430
+30-39,203764,40,450,810
+40-49,191508,38,500,971
+50-59,175898,35,520,1006
+60-69,208896,29,691,1180
+70-79,159550,24,1000,887
+80 and Over,51713,21,1650,319
