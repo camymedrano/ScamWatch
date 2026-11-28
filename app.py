@@ -1,35 +1,397 @@
+
 import streamlit as st
 import pandas as pd
+import plotly.express as px
 from pathlib import Path
-st.set_page_config(page_title="ScamWatch",page_icon="🛡️",layout="wide")
-st.title("🛡️ ScamWatch")
-st.caption("FTC Consumer Sentinel Network · 2024 · Educational dashboard")
-st.info("These are consumer reports, not a representative survey or verified incidents. Age is available for only 45% of 2024 fraud reports.")
-age=pd.read_csv(Path(__file__).parent/"ftc_age_2024_transcribed.csv")
-tab1,tab2,tab3=st.tabs(["Age comparisons","Fraud trends","Scam categories"])
-with tab1:
- st.subheader("Who reports a financial loss?")
- st.bar_chart(age.set_index("age_group")["percent_reporting_loss"],y_label="Percent of filers reporting loss")
- st.subheader("How much do they lose?")
- st.bar_chart(age.set_index("age_group")["median_loss_usd"],y_label="Median reported loss (USD)")
- st.write("Among people filing fraud reports, younger filers more often report losing money; older filers report larger median losses.")
- st.dataframe(age,use_container_width=True,hide_index=True)
-with tab2:
- st.subheader("Historical trend data")
- st.write("Upload a verified FTC trend CSV with `year` and `fraud_reports` columns.")
- upload=st.file_uploader("Trend CSV",type="csv",key="trends")
- if upload:
-  df=pd.read_csv(upload)
-  if {"year","fraud_reports"}.issubset(df.columns):st.line_chart(df.set_index("year")["fraud_reports"])
-  else:st.error("Required columns: year, fraud_reports")
-with tab3:
- st.subheader("Scam categories")
- st.write("Upload a verified FTC category CSV with `category`, `reports`, and `total_loss_usd` columns.")
- upload=st.file_uploader("Category CSV",type="csv",key="categories")
- if upload:
-  df=pd.read_csv(upload)
-  if {"category","reports","total_loss_usd"}.issubset(df.columns):
-   metric=st.selectbox("Compare",["reports","total_loss_usd"])
-   st.bar_chart(df.set_index("category")[metric])
-  else:st.error("Required columns: category, reports, total_loss_usd")
-st.markdown("Source: [FTC Consumer Sentinel Data Book 2024](https://www.ftc.gov/reports/consumer-sentinel-network-data-book-2024). Age values transcribed from page 13.")
+
+# Set up the website
+st.set_page_config(
+    page_title="ScamWatch",
+    page_icon="🛡️",
+    layout="wide"
+)
+
+# Load our three FTC datasets
+folder = Path(__file__).parent
+
+age = pd.read_csv(folder / "ftc_age_2024_transcribed.csv")
+scams = pd.read_csv(folder / "ftc_scam_categories_2024_transcribed.csv")
+trends = pd.read_csv(folder / "ftc_yearly_fraud_2001_2024_transcribed.csv")
+
+# Create the navigation menu
+st.sidebar.title("🛡️ ScamWatch")
+st.sidebar.caption("Stay informed. Stay protected.")
+
+page = st.sidebar.radio(
+    "Navigation",
+    [
+        "Home",
+        "Fraud Trends",
+        "Scam Categories",
+        "Age Groups",
+        "Safety Tips",
+        "Scam Checker"
+    ]
+)
+
+# HOME PAGE
+if page == "Home":
+
+    st.title("🛡️ Welcome to ScamWatch")
+    st.subheader("Understand scams. Protect yourself.")
+
+    st.write(
+        "ScamWatch helps college students and older adults "
+        "understand common scams, financial losses, "
+        "and ways to stay safe."
+    )
+
+    col1, col2, col3 = st.columns(3)
+
+    col1.metric("2024 Fraud Reports", "2.6 Million")
+    col2.metric("Reported Money Lost", "$12.5 Billion")
+    col3.metric("Median Financial Loss", "$497")
+
+    st.divider()
+
+    st.subheader("What did we discover?")
+
+    st.info(
+        "Investment scams cause large financial losses, "
+        "even though other scams are reported more often."
+    )
+
+    st.info(
+        "Younger fraud filers report losing money more often, "
+        "while older adults tend to lose larger amounts."
+    )
+
+    st.write(
+        "Use the navigation menu to explore our data "
+        "and learn how to protect yourself."
+    )
+
+    st.subheader("About Our Project")
+    st.write("COMP 150 — Loyola University Chicago")
+    st.write("Created by Alejandro, Camila, and Samina.")
+
+
+# FRAUD TRENDS PAGE
+elif page == "Fraud Trends":
+
+    st.title("📈 Fraud Trends")
+
+    st.write(
+        "Explore how reported fraud has changed "
+        "in the United States over time."
+    )
+
+    # Let users choose a range of years
+    years = st.slider(
+        "Select a year range",
+        min_value=2001,
+        max_value=2024,
+        value=(2001, 2024)
+    )
+
+    filtered = trends[
+        (trends["year"] >= years[0]) &
+        (trends["year"] <= years[1])
+    ]
+
+    fig = px.line(
+        filtered,
+        x="year",
+        y="fraud_reports",
+        markers=True,
+        title="Fraud Reports Over Time",
+        labels={
+            "year": "Year",
+            "fraud_reports": "Number of Reports"
+        }
+    )
+
+    st.plotly_chart(fig, use_container_width=True)
+
+    st.subheader("What does this mean?")
+
+    st.write(
+        "Reported fraud has increased over the long term. "
+        "However, changes in reporting habits can also "
+        "affect these numbers."
+    )
+
+    if st.checkbox("Show the data"):
+        st.dataframe(filtered, hide_index=True)
+
+
+# SCAM CATEGORIES PAGE
+elif page == "Scam Categories":
+
+    st.title("📊 Scam Categories")
+
+    st.write(
+        "Compare common scams and see which ones "
+        "cause the greatest financial losses."
+    )
+
+    # Let users choose what to compare
+    options = {
+        "Number of Reports": "reports",
+        "Total Financial Loss ($ Millions)": "total_loss_millions",
+        "Median Financial Loss ($)": "median_loss_usd"
+    }
+
+    choice = st.selectbox(
+        "What would you like to compare?",
+        list(options.keys())
+    )
+
+    column = options[choice]
+
+    sorted_scams = scams.sort_values(column)
+
+    fig = px.bar(
+        sorted_scams,
+        x=column,
+        y="scam_category",
+        orientation="h",
+        title=choice + " by Scam Category",
+        labels={
+            column: choice,
+            "scam_category": "Scam Category"
+        },
+        color=column,
+        color_continuous_scale="Blues"
+    )
+
+    st.plotly_chart(fig, use_container_width=True)
+
+    st.subheader("Key Finding")
+
+    st.write(
+        "Imposter scams had the most reports, "
+        "but investment scams caused almost "
+        "$5.7 billion in reported losses in 2024."
+    )
+
+    if st.checkbox("Show the data"):
+        st.dataframe(scams, hide_index=True)
+
+
+# AGE GROUPS PAGE
+elif page == "Age Groups":
+
+    st.title("👥 Scams and Age Groups")
+
+    st.write(
+        "Explore how fraud affects younger "
+        "and older adults differently."
+    )
+
+    selected_age = st.selectbox(
+        "Choose an age group",
+        age["age_group"].tolist()
+    )
+
+    selected = age[
+        age["age_group"] == selected_age
+    ].iloc[0]
+
+    col1, col2 = st.columns(2)
+
+    col1.metric(
+        "Reports Involving Money Loss",
+        f"{selected['percent_reporting_loss']}%"
+    )
+
+    col2.metric(
+        "Median Financial Loss",
+        f"${selected['median_loss_usd']:,.0f}"
+    )
+
+    fig1 = px.bar(
+        age,
+        x="age_group",
+        y="percent_reporting_loss",
+        title="Percentage Reporting Money Loss",
+        labels={
+            "age_group": "Age Group",
+            "percent_reporting_loss": "Percentage (%)"
+        },
+        color_discrete_sequence=["orange"]
+    )
+
+    fig1.update_yaxes(range=[0, 100])
+
+    fig2 = px.bar(
+        age,
+        x="age_group",
+        y="median_loss_usd",
+        title="Median Financial Loss by Age",
+        labels={
+            "age_group": "Age Group",
+            "median_loss_usd": "Median Loss ($)"
+        }
+    )
+
+    col1, col2 = st.columns(2)
+
+    col1.plotly_chart(fig1, use_container_width=True)
+    col2.plotly_chart(fig2, use_container_width=True)
+
+    st.subheader("Key Finding")
+
+    st.write(
+        "Younger people who file fraud reports "
+        "report losing money more often. "
+        "However, older adults tend to lose "
+        "larger amounts of money."
+    )
+
+    st.caption(
+        "Age information was available for only "
+        "45% of fraud reports in 2024."
+    )
+
+
+# SAFETY TIPS PAGE
+elif page == "Safety Tips":
+
+    st.title("🔒 How to Stay Safe")
+
+    st.subheader("Tips for College Students")
+
+    st.markdown("""
+- Be careful with job offers that sound too good to be true.
+- Never pay money to get a job.
+- Check scholarship and student loan offers carefully.
+- Avoid clicking suspicious links in emails or texts.
+- Never share your passwords or verification codes.
+    """)
+
+    st.subheader("Tips for Older Adults")
+
+    st.markdown("""
+- Be careful with unexpected phone calls.
+- Verify requests for money with family members.
+- Never send gift cards to someone demanding payment.
+- Be suspicious of guaranteed investment returns.
+- Do not give strangers remote access to your computer.
+    """)
+
+    st.subheader("Useful Resources")
+
+    st.link_button(
+        "Report Fraud to the FTC",
+        "https://reportfraud.ftc.gov/"
+    )
+
+    st.link_button(
+        "FTC Consumer Advice",
+        "https://consumer.ftc.gov/"
+    )
+
+    st.link_button(
+        "Visit the Reddit Scam Community",
+        "https://www.reddit.com/r/Scams/"
+    )
+
+    st.caption(
+        "Reddit is a public community, not an official "
+        "fraud reporting service. Never post private information."
+    )
+
+
+# SCAM CHECKER PAGE
+elif page == "Scam Checker":
+
+    st.title("💬 Scam Checker")
+
+    st.write(
+        "Describe a suspicious message or situation. "
+        "Our tool will look for common scam warning signs."
+    )
+
+    st.warning(
+        "Do not enter passwords, bank details, "
+        "phone numbers, or other personal information."
+    )
+
+    message = st.text_area(
+        "Describe the suspicious situation:",
+        placeholder="Someone asked me to pay with gift cards..."
+    )
+
+    # Common scam warning signs
+    warning_signs = {
+        "gift card": "Requests for gift card payments.",
+        "urgent": "Pressure to act quickly.",
+        "password": "Requests for passwords.",
+        "verification code": "Requests for security codes.",
+        "guaranteed return": "Promises of guaranteed profits.",
+        "wire transfer": "Requests for wire transfers.",
+        "you won": "Unexpected prize announcements.",
+        "crypto": "Requests involving cryptocurrency.",
+        "pay upfront": "Requests for advance payments.",
+        "remote access": "Requests to access your computer."
+    }
+
+    if st.button("Check for Warning Signs"):
+
+        if not message.strip():
+            st.warning("Please describe a situation first.")
+
+        else:
+            matches = []
+
+            for keyword, explanation in warning_signs.items():
+                if keyword in message.lower():
+                    matches.append(explanation)
+
+            if matches:
+                st.warning("Potential scam warning signs found:")
+
+                for match in matches:
+                    st.write("• " + match)
+
+                st.write(
+                    "Avoid sending money or personal information "
+                    "until you independently verify the request."
+                )
+
+            else:
+                st.info(
+                    "No listed warning signs were detected. "
+                    "This does not mean the situation is safe."
+                )
+
+    st.caption(
+        "This is a basic keyword-based educational tool, "
+        "not an AI chatbot or a guaranteed scam detector."
+    )
+
+    st.link_button(
+        "Ask the Reddit Scam Community",
+        "https://www.reddit.com/r/Scams/"
+    )
+
+
+# Source and data limitations
+st.divider()
+
+st.caption(
+    "Source: FTC Consumer Sentinel Network Data Book 2024."
+)
+
+st.markdown(
+    "[View the original FTC report]"
+    "(https://www.ftc.gov/reports/"
+    "consumer-sentinel-network-data-book-2024)"
+)
+
+st.caption(
+    "Data was transcribed from the FTC report. "
+    "Consumer reports are not independently verified "
+    "and do not represent every fraud incident."
+)
