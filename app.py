@@ -5,6 +5,7 @@ import plotly.express as px
 from pathlib import Path
 import sqlite3
 import json
+import requests
 from spam_model import predict_message, accuracy, precision, recall, f1
 # Set up the website
 st.set_page_config(
@@ -660,7 +661,19 @@ if page == "Scam Checker":
 
     if st.button("Analyze with AI"):
         if ai_message.strip():
-            prediction, probability = predict_message(ai_message)
+            try:
+                response = requests.post(
+                    "https://scamwatch-api-gh5u.onrender.com/predict",
+                    json={"message": ai_message},
+                    timeout=90
+                )
+                response.raise_for_status()
+                result = response.json()
+                prediction = result["prediction"]
+                probability = result["spam_probability"]
+            except requests.RequestException:
+                st.error("API unavailable. Please try again.")
+                st.stop()
 
             if prediction == "spam":
                 st.error("Warning: Potential spam detected!")
