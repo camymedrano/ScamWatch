@@ -30,7 +30,8 @@ page = st.sidebar.radio(
         "Scam Categories",
         "Age Groups",
         "Safety Tips",
-        "Scam Checker"
+        "Scam Checker",
+"Scam Quiz"
     ]
 )
 
@@ -376,6 +377,109 @@ elif page == "Scam Checker":
         "https://www.reddit.com/r/Scams/"
     )
 
+
+# SCAM QUIZ PAGE
+elif page == "Scam Quiz":
+
+    st.title("🧠 Scam Awareness Quiz")
+
+    st.write(
+        "Test your knowledge and see how well "
+        "you can recognize common scams."
+    )
+
+    questions = [
+        (
+            "Someone claiming to be from the IRS asks "
+            "you to pay with gift cards. What should you do?",
+            ["Pay immediately",
+             "Hang up and verify independently",
+             "Share your bank information"],
+            1
+        ),
+        (
+            "A company offers you a job but asks "
+            "you to pay a fee first. What should you do?",
+            ["Pay the fee",
+             "Send your credit card details",
+             "Verify the company before proceeding"],
+            2
+        ),
+        (
+            "Someone promises guaranteed investment "
+            "profits. Is this a warning sign?",
+            ["Yes", "No", "Only for older adults"],
+            0
+        ),
+        (
+            "Someone asks for your verification code. "
+            "What should you do?",
+            ["Share the code",
+             "Keep the code private",
+             "Post it online"],
+            1
+        ),
+        (
+            "You receive an unexpected text with "
+            "a suspicious link. What should you do?",
+            ["Click the link",
+             "Forward it to friends",
+             "Avoid clicking and verify the sender"],
+            2
+        )
+    ]
+
+    answers = []
+
+    # Display all quiz questions
+    with st.form("scam_quiz"):
+
+        for i, (question, options, correct) in enumerate(questions):
+
+            answer = st.radio(
+                f"{i + 1}. {question}",
+                options,
+                index=None,
+                key=f"quiz_{i}"
+            )
+
+            answers.append(answer)
+
+        submitted = st.form_submit_button("Submit Answers")
+
+    # Calculate and display the score
+    if submitted:
+
+        if None in answers:
+            st.warning("Please answer all questions.")
+
+        else:
+            score = 0
+
+            for i, (question, options, correct) in enumerate(questions):
+
+                if answers[i] == options[correct]:
+                    score += 1
+                    st.success(f"Question {i + 1}: Correct!")
+
+                else:
+                    st.error(
+                        f"Question {i + 1}: Correct answer: "
+                        f"{options[correct]}"
+                    )
+
+            st.metric("Your Score", f"{score}/5")
+            st.progress(score / 5)
+
+            if score == 5:
+                st.balloons()
+                st.success("Excellent! You know your scam warning signs.")
+
+            elif score >= 3:
+                st.info("Good job! Keep learning about scams.")
+
+            else:
+                st.warning("Visit our Safety Tips page to learn more.")
 
 # Source and data limitations
 st.divider()
