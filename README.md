@@ -118,3 +118,19 @@ Model performance is displayed directly in the application.
 
 Limitations: Spam classification does not guarantee that
 a message is safe or determine whether it is confirmed fraud.
+## Live Fraud Reports
+
+ScamWatch retrieves recent fraud-related consumer complaints
+from the Consumer Financial Protection Bureau (CFPB) API.
+
+- Automatically scheduled daily updates using GitHub Actions.
+- Displays the latest API update timestamp.
+- Retrieves 50 recent fraud-related complaints.
+- Provides an interactive table and bar chart.
+- Explains data limitations and identifies the source.
+
+### Live Data Screenshots
+
+![Live Fraud Reports](live-data.png)
+
+![Live Data Chart](live-data-chart.png)
