@@ -4,6 +4,7 @@ import pandas as pd
 import plotly.express as px
 from pathlib import Path
 import sqlite3
+from spam_model import predict_message, accuracy, precision, recall, f1
 # Set up the website
 st.set_page_config(
     page_title="ScamWatch",
@@ -635,4 +636,53 @@ if page == "User Feedback":
     col3.metric(
         "Found Helpful",
         f"{helpful_count / total * 100:.0f}%" if total > 0 else "N/A"
+    )
+
+
+if page == "Scam Checker":
+    st.divider()
+    st.header("AI-Powered Spam Detector")
+
+    st.write(
+        "Our machine learning model analyzes messages "
+        "and predicts whether they are spam or legitimate."
+    )
+
+    st.info("Do not enter passwords or personal information.")
+
+    ai_message = st.text_area(
+        "Enter a message to analyze:",
+        key="ai_message"
+    )
+
+    if st.button("Analyze with AI"):
+        if ai_message.strip():
+            prediction, probability = predict_message(ai_message)
+
+            if prediction == "spam":
+                st.error("Warning: Potential spam detected!")
+            else:
+                st.success("Message classified as non-spam.")
+
+            st.metric("Estimated Spam Probability", f"{probability:.1%}")
+        else:
+            st.warning("Please enter a message.")
+
+    st.subheader("Machine Learning Model Performance")
+
+    col1, col2, col3, col4 = st.columns(4)
+
+    col1.metric("Accuracy", f"{accuracy:.1%}")
+    col2.metric("Precision", f"{precision:.1%}")
+    col3.metric("Recall", f"{recall:.1%}")
+    col4.metric("F1 Score", f"{f1:.1%}")
+
+    st.caption(
+        "Trained using the UCI SMS Spam Collection dataset. "
+        "80% training data and 20% held-out testing data."
+    )
+
+    st.warning(
+        "This model detects spam patterns, not confirmed fraud. "
+        "A non-spam prediction does not guarantee safety."
     )
