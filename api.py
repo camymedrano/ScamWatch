@@ -63,7 +63,7 @@ def rss_feed():
     ET.SubElement(item, "title").text = "Latest CFPB Complaint Update"
     ET.SubElement(item, "description").text = json.dumps(data)
     ET.SubElement(item, "link").text = "https://scamwatch-dashboard.streamlit.app/"
-    ET.SubElement(item, "guid", isPermaLink="false").text = str(data.get("updated_at", "")) or json.dumps(data)
+    ET.SubElement(item, "guid", isPermaLink="false").text = strdata.get("last_updated", "")) or json.dumps(data)
 
     return Response(
         content=ET.tostring(rss, encoding="utf-8"),
