@@ -134,3 +134,25 @@ from the Consumer Financial Protection Bureau (CFPB) API.
 ![Live Fraud Reports](live-data.png)
 
 ![Live Data Chart](live-data-chart.png)
+## Live Backend API
+
+ScamWatch uses a separately hosted FastAPI backend
+on Render for machine learning predictions.
+
+- API: https://scamwatch-api-gh5u.onrender.com
+- Documentation: https://scamwatch-api-gh5u.onrender.com/docs
+- GET /metrics: Model performance
+- POST /predict: Spam classification
+
+The Streamlit frontend sends HTTP requests to the
+backend and displays the returned predictions.
+
+### Backend Verification
+
+![Successful backend requests](backend-logs.png)
+
+The server logs demonstrate successful HTTP 200
+responses from prediction requests.
+
+The free hosting service may experience delays
+after periods of inactivity.
