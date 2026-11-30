@@ -40,3 +40,32 @@ def predict(data: MessageInput):
         "spam_probability": float(probability),
         "disclaimer": "Spam detection does not guarantee message safety."
     }
+from fastapi.responses import Response
+from pathlib import Path
+import json
+import xml.etree.ElementTree as ET
+
+@app.get("/rss")
+def rss_feed():
+    folder = Path(__file__).parent
+
+    with open(folder / "live_complaints.json") as file:
+        data = json.load(file)
+
+    rss = ET.Element("rss", version="2.0")
+    channel = ET.SubElement(rss, "channel")
+
+    ET.SubElement(channel, "title").text = "ScamWatch Fraud Updates"
+    ET.SubElement(channel, "link").text = "https://scamwatch-dashboard.streamlit.app/"
+    ET.SubElement(channel, "description").text = "Recent fraud-related consumer complaints from CFPB."
+
+    item = ET.SubElement(channel, "item")
+    ET.SubElement(item, "title").text = "Latest CFPB Complaint Update"
+    ET.SubElement(item, "description").text = json.dumps(data)
+    ET.SubElement(item, "link").text = "https://scamwatch-dashboard.streamlit.app/"
+    ET.SubElement(item, "guid", isPermaLink="false").text = str(data.get("updated_at", "")) or json.dumps(data)
+
+    return Response(
+        content=ET.tostring(rss, encoding="utf-8"),
+        media_type="application/rss+xml"
+    )
