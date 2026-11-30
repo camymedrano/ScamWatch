@@ -98,3 +98,23 @@ COUNT, and AVG queries calculate community statistics.
 
 Feedback is voluntary and requires user consent.
 Local database storage may reset when the app redeploys.
+## Machine Learning Spam Detector
+
+ScamWatch includes a trained binary classification model
+that predicts whether a text message is spam or non-spam.
+
+- Algorithm: Multinomial Naive Bayes
+- Feature extraction: TF-IDF
+- Library: Scikit-learn
+- Training data: 80%
+- Held-out testing data: 20%
+- Evaluation: Accuracy, Precision, Recall, and F1 Score
+
+Duplicate messages are removed before splitting the dataset.
+
+Dataset: [UCI SMS Spam Collection](https://archive.ics.uci.edu/dataset/228/sms+spam+collection)
+
+Model performance is displayed directly in the application.
+
+Limitations: Spam classification does not guarantee that
+a message is safe or determine whether it is confirmed fraud.
