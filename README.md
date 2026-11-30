@@ -67,3 +67,22 @@ All three members help test the app, review the results, and prepare the present
 ## AI Disclosure
 
 We used ChatGPT to help us understand Python, organize data, write and improve code, troubleshoot errors, and develop the app's features. AI also helped us prepare CSV files from the FTC report.
+## App Screenshots
+
+### Home Page
+![Home Page](home.png)
+
+### Fraud Trends
+![Fraud Trends](fraud-trends.png)
+
+### Scam Categories
+![Scam Categories](scam-categories.png)
+
+### Age Groups
+![Age Groups](age-groups.png)
+
+### Scam Checker
+![Scam Checker](scam-checker.png)
+
+### Interactive Quiz
+![Interactive Quiz](quiz.png)
