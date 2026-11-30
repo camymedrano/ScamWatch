@@ -3,7 +3,7 @@ import streamlit as st
 import pandas as pd
 import plotly.express as px
 from pathlib import Path
-
+import sqlite3
 # Set up the website
 st.set_page_config(
     page_title="ScamWatch",
@@ -13,6 +13,21 @@ st.set_page_config(
 
 # Load our three FTC datasets
 folder = Path(__file__).parent
+
+# Create a database for anonymous user feedback
+db_path = folder / "feedback.db"
+
+with sqlite3.connect(db_path) as conn:
+    conn.execute("""
+        CREATE TABLE IF NOT EXISTS feedback (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            rating INTEGER NOT NULL,
+            helpful TEXT NOT NULL,
+            comments TEXT,
+            created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+        )
+    """)
+
 
 age = pd.read_csv(folder / "ftc_age_2024_transcribed.csv")
 scams = pd.read_csv(folder / "ftc_scam_categories_2024_transcribed.csv")
@@ -31,7 +46,8 @@ page = st.sidebar.radio(
         "Age Groups",
         "Safety Tips",
         "Scam Checker",
-"Scam Quiz"
+"Scam Quiz",
+"User Feedback"
     ]
 )
 
@@ -555,3 +571,68 @@ st.caption(
     "Consumer reports are not independently verified "
     "and do not represent every fraud incident."
 )
+if page == "User Feedback":
+    st.title("User Feedback")
+    st.write("Help us improve ScamWatch!")
+
+    st.subheader("Privacy Notice")
+    st.info(
+        "Feedback is voluntary. We do not ask for your identity. "
+        "Responses are stored in our project database "
+        "for educational purposes. Please do not include "
+        "names, emails, passwords, or personal information."
+    )
+
+    with st.form("feedback_form"):
+        rating = st.slider("How would you rate ScamWatch?", 1, 5, 5)
+
+        helpful = st.radio(
+            "Was ScamWatch helpful?",
+            ["Yes", "Somewhat", "No"]
+        )
+
+        comments = st.text_area("Suggestions for improvement")
+
+        consent = st.checkbox(
+            "I agree to have my feedback stored."
+        )
+
+        submitted = st.form_submit_button("Submit Feedback")
+
+        if submitted:
+            if consent:
+                with sqlite3.connect(db_path) as conn:
+                    conn.execute(
+                        "INSERT INTO feedback (rating, helpful, comments) VALUES (?, ?, ?)",
+                        (rating, helpful, comments)
+                    )
+
+                st.success("Thank you for your feedback!")
+            else:
+                st.warning("Please provide consent before submitting.")
+
+    st.divider()
+    st.subheader("Community Feedback Statistics")
+
+    with sqlite3.connect(db_path) as conn:
+        total, average = conn.execute(
+            "SELECT COUNT(*), AVG(rating) FROM feedback"
+        ).fetchone()
+
+        helpful_count = conn.execute(
+            "SELECT COUNT(*) FROM feedback WHERE helpful = 'Yes'"
+        ).fetchone()[0]
+
+    col1, col2, col3 = st.columns(3)
+
+    col1.metric("Total Responses", total)
+
+    col2.metric(
+        "Average Rating",
+        f"{average:.1f}/5" if average is not None else "N/A"
+    )
+
+    col3.metric(
+        "Found Helpful",
+        f"{helpful_count / total * 100:.0f}%" if total > 0 else "N/A"
+    )
