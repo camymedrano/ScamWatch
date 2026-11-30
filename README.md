@@ -24,6 +24,8 @@ https://scamwatch-dashboard.streamlit.app/
 
 We used data from the FTC Consumer Sentinel Network Data Book 2024.
 
+We downloaded the original FTC CSV datasets and compared them with our prepared datasets to verify the accuracy of our age-group statistics, yearly fraud reports, and historical scam category comparisons. The original FTC files are also included in our GitHub repository.
+
 https://www.ftc.gov/reports/consumer-sentinel-network-data-book-2024
 
 Our CSV files were created using data from the FTC report.
