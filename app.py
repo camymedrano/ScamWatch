@@ -769,3 +769,8 @@ if page == "Live Fraud Reports":
         "not independently verified fraud cases. "
         "This sample does not represent all fraud incidents."
     )
+st.sidebar.markdown("---")
+st.sidebar.link_button(
+    "Subscribe to Fraud Updates (RSS)",
+    "https://scamwatch-api-gh5u.onrender.com/rss"
+)
