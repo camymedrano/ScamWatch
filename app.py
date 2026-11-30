@@ -4,6 +4,7 @@ import pandas as pd
 import plotly.express as px
 from pathlib import Path
 import sqlite3
+import json
 from spam_model import predict_message, accuracy, precision, recall, f1
 # Set up the website
 st.set_page_config(
@@ -47,10 +48,12 @@ page = st.sidebar.radio(
         "Age Groups",
         "Safety Tips",
         "Scam Checker",
-"Scam Quiz",
-"User Feedback"
+        "Scam Quiz",
+        "User Feedback",
+        "Live Fraud Reports"
     ]
 )
+
 
 # HOME PAGE
 if page == "Home":
@@ -685,4 +688,71 @@ if page == "Scam Checker":
     st.warning(
         "This model detects spam patterns, not confirmed fraud. "
         "A non-spam prediction does not guarantee safety."
+    )
+if page == "Live Fraud Reports":
+    st.title("Live Fraud Reports")
+
+    st.write(
+        "Explore recent fraud-related consumer complaints "
+        "from the Consumer Financial Protection Bureau."
+    )
+
+    live_file = folder / "live_complaints.json"
+
+    if live_file.exists():
+        with open(live_file, "r") as file:
+            live_data = json.load(file)
+
+        st.caption(
+            f"Last API update (UTC): {live_data['last_updated']}"
+        )
+
+        complaints = pd.DataFrame(live_data["complaints"])
+
+        st.metric("Complaints Retrieved", len(complaints))
+
+        if not complaints.empty:
+            st.subheader("Recent Consumer Complaints")
+
+            st.dataframe(
+                complaints,
+                use_container_width=True,
+                hide_index=True
+            )
+
+            st.subheader("Complaints by Product")
+
+            product_counts = (
+                complaints["product"]
+                .value_counts()
+                .reset_index()
+            )
+
+            product_counts.columns = ["Product", "Reports"]
+
+            fig = px.bar(
+                product_counts,
+                x="Product",
+                y="Reports",
+                title="Recent Complaints by Product"
+            )
+
+            st.plotly_chart(fig, use_container_width=True)
+
+        st.info(
+            "Data is scheduled to update daily "
+            "through GitHub Actions."
+        )
+
+    else:
+        st.warning("Live data is not available yet.")
+
+    st.caption(
+        "Source: Consumer Financial Protection Bureau (CFPB)."
+    )
+
+    st.warning(
+        "These are consumer-reported complaints, "
+        "not independently verified fraud cases. "
+        "This sample does not represent all fraud incidents."
     )
