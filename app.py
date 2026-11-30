@@ -583,8 +583,9 @@ if page == "User Feedback":
     st.subheader("Privacy Notice")
     st.info(
         "Feedback is voluntary. We do not ask for your identity. "
-        "Responses are stored in our project database "
-        "for educational purposes. Please do not include "
+        "Responses are stored in our project database for educational purposes. "
+        "Anonymous feedback and summary statistics may be shared with our instructor "
+        "and included in our class presentation. Please do not include "
         "names, emails, passwords, or personal information."
     )
 
@@ -599,7 +600,7 @@ if page == "User Feedback":
         comments = st.text_area("Suggestions for improvement")
 
         consent = st.checkbox(
-            "I agree to have my feedback stored."
+            "I agree to have my feedback stored and shared anonymously for this class project."
         )
 
         submitted = st.form_submit_button("Submit Feedback")
