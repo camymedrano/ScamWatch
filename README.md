@@ -1,16 +1,67 @@
-# ScamWatch — FTC fraud awareness dashboard
+# ScamWatch
 
-## Run
-`pip install streamlit pandas`
+## Project Overview
+
+ScamWatch is an interactive app that helps people understand common scams, financial losses, and ways to stay safe. Our main target users are college students and older adults.
+
+## Live App
+
+https://scamwatch-dashboard.streamlit.app/
+
+## Features
+
+- Home page with important fraud statistics.
+- Interactive fraud trends from 2001 to 2024.
+- Comparison of scam categories and financial losses.
+- Historical scam category comparisons from 2022 to 2024.
+- Financial loss comparisons between age groups.
+- Scam prevention and safety tips.
+- Scam Checker that identifies common warning signs.
+- Interactive scam awareness quiz with automatic scoring.
+- Links to FTC resources and the Reddit scam community.
+
+## Data Source
+
+We used data from the FTC Consumer Sentinel Network Data Book 2024.
+
+https://www.ftc.gov/reports/consumer-sentinel-network-data-book-2024
+
+Our CSV files were created using data from the FTC report.
+
+## Tools Used
+
+- Google Colab: Data analysis and graphs.
+- Python: Programming and calculations.
+- Pandas: Reading and organizing data.
+- Matplotlib: Creating graphs in Colab.
+- Plotly: Creating interactive graphs.
+- GitHub: Storing our project files.
+- Streamlit: Building and publishing our app.
+
+## Data Limitations
+
+The FTC data is based on consumer reports that are not independently verified. Many scams may also go unreported. Age information was available for only 45% of fraud reports in 2024. Changes in reporting habits and category definitions may affect comparisons over time.
+
+The Scam Checker uses keywords to identify possible warning signs. It cannot guarantee whether something is a scam.
+
+## How to Run the App
+
+Install the required libraries:
+
+`pip install -r requirements.txt`
+
+Run the application:
+
 `streamlit run app.py`
 
-## Data
-`ftc_age_2024_transcribed.csv` is manually transcribed from FTC Consumer Sentinel Network Data Book 2024 page 13: https://www.ftc.gov/reports/consumer-sentinel-network-data-book-2024
+## Team Members
 
-Other tabs accept user-uploaded verified CSV files with documented column names. No fabricated trend or category data are included. For the assignment, download the official FTC ZIP, inspect it in the Colab notebook, transform relevant tables to the required columns, and document that processing.
+- **Alejandro:** App content and information accuracy.
+- **Camila:** Visual design and user experience.
+- **Samina:** App functionality.
 
-## Caveats
-Reports are not independently verified; underreporting and missing age information limit conclusions. Percentage of filers reporting loss is not a population fraud rate.
+All three members help test the app, review the results, and prepare the presentation.
 
-## AI disclosure (edit to match actual work)
-AI assisted with initial dashboard code and notebook scaffolding; the team is responsible for verifying data, reviewing code, and interpreting findings.
+## AI Disclosure
+
+We used ChatGPT to help us understand Python, organize data, write and improve code, troubleshoot errors, and develop the app's features. AI also helped us prepare CSV files from the FTC report.
