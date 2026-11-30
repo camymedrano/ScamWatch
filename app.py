@@ -180,6 +180,62 @@ elif page == "Scam Categories":
         st.dataframe(scams, hide_index=True)
 
 
+    st.divider()
+
+    st.subheader("Which Scam Categories Are Increasing?")
+
+    history = pd.read_csv(
+        folder / "ftc_category_trends_2022_2024.csv"
+    )
+
+    history["Change (%)"] = (
+        (history["2024"] - history["2022"])
+        / history["2022"] * 100
+    ).round(2)
+
+    selected_category = st.selectbox(
+        "Choose a category to explore",
+        history["category"].tolist()
+    )
+
+    selected_history = history[
+        history["category"] == selected_category
+    ]
+
+    chart_data = selected_history.melt(
+        id_vars="category",
+        value_vars=["2022", "2023", "2024"],
+        var_name="Year",
+        value_name="Reports"
+    )
+
+    fig = px.line(
+        chart_data,
+        x="Year",
+        y="Reports",
+        markers=True,
+        title=selected_category
+    )
+
+    st.plotly_chart(fig, use_container_width=True)
+
+    change = selected_history["Change (%)"].iloc[0]
+
+    st.metric(
+        "Change from 2022 to 2024",
+        f"{change:+.2f}%"
+    )
+
+    st.dataframe(history, hide_index=True)
+
+    st.caption(
+        "Source: FTC Data Book 2024, page 85. "
+        "Category totals may include non-fraud reports. "
+        "Changes in reporting and classification "
+        "may affect comparisons."
+    )
+
+
 # AGE GROUPS PAGE
 elif page == "Age Groups":
 
