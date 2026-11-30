@@ -86,3 +86,15 @@ We used ChatGPT to help us understand Python, organize data, write and improve c
 
 ### Interactive Quiz
 ![Interactive Quiz](quiz.png)
+## SQLite Database
+
+ScamWatch uses SQLite to store user feedback.
+
+The database stores ratings, helpfulness responses,
+suggestions, and submission timestamps.
+
+SQL INSERT queries save feedback, while SELECT,
+COUNT, and AVG queries calculate community statistics.
+
+Feedback is voluntary and requires user consent.
+Local database storage may reset when the app redeploys.
