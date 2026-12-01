@@ -66,7 +66,7 @@ All three members help test the app, review the results, and prepare the present
 
 ## AI Disclosure
 
-We used ChatGPT to help us understand Python, organize data, write and improve code, troubleshoot errors, and develop the app's features. AI also helped us prepare CSV files from the FTC report.
+We used AI to help us understand Python when codes where not working, or did not work as expected, help us organize data and work with Github, and Streamlit and troubleshoot errors. 
 ## App Screenshots
 
 ### Home Page
