@@ -1,7 +1,25 @@
 {
-    "last_updated": "2026-12-06T12:43:27.768161+00:00",
+    "last_updated": "2026-12-07T12:52:39.153524+00:00",
     "source": "CFPB Consumer Complaint Database",
     "complaints": [
+        {
+            "date": "2026-12-06T19:26:53.000Z",
+            "product": "Credit reporting or other personal consumer reports",
+            "issue": "Problem with fraud alerts or security freezes",
+            "state": "GA"
+        },
+        {
+            "date": "2026-12-06T15:17:56.000Z",
+            "product": "Credit reporting or other personal consumer reports",
+            "issue": "Problem with fraud alerts or security freezes",
+            "state": "TX"
+        },
+        {
+            "date": "2026-12-05T12:14:50.000Z",
+            "product": "Credit reporting or other personal consumer reports",
+            "issue": "Problem with fraud alerts or security freezes",
+            "state": "SC"
+        },
         {
             "date": "2026-12-05T01:47:00.000Z",
             "product": "Credit reporting or other personal consumer reports",
@@ -283,24 +301,6 @@
             "product": "Credit reporting or other personal consumer reports",
             "issue": "Problem with fraud alerts or security freezes",
             "state": "FL"
-        },
-        {
-            "date": "2026-12-03T19:18:31.000Z",
-            "product": "Credit reporting or other personal consumer reports",
-            "issue": "Problem with fraud alerts or security freezes",
-            "state": "FL"
-        },
-        {
-            "date": "2026-12-03T18:45:48.000Z",
-            "product": "Credit reporting or other personal consumer reports",
-            "issue": "Problem with fraud alerts or security freezes",
-            "state": "OR"
-        },
-        {
-            "date": "2026-12-03T18:44:17.000Z",
-            "product": "Credit reporting or other personal consumer reports",
-            "issue": "Problem with fraud alerts or security freezes",
-            "state": "MA"
         }
     ]
 }
