@@ -1,7 +1,49 @@
 {
-    "last_updated": "2026-12-12T12:51:55.345251+00:00",
+    "last_updated": "2026-12-13T12:54:07.091364+00:00",
     "source": "CFPB Consumer Complaint Database",
     "complaints": [
+        {
+            "date": "2026-12-12T04:35:18.000Z",
+            "product": "Credit reporting or other personal consumer reports",
+            "issue": "Problem with fraud alerts or security freezes",
+            "state": "NM"
+        },
+        {
+            "date": "2026-12-12T03:14:31.000Z",
+            "product": "Credit reporting or other personal consumer reports",
+            "issue": "Problem with fraud alerts or security freezes",
+            "state": "TX"
+        },
+        {
+            "date": "2026-12-12T02:46:39.000Z",
+            "product": "Credit reporting or other personal consumer reports",
+            "issue": "Problem with fraud alerts or security freezes",
+            "state": "FL"
+        },
+        {
+            "date": "2026-12-12T01:18:09.000Z",
+            "product": "Credit reporting or other personal consumer reports",
+            "issue": "Problem with fraud alerts or security freezes",
+            "state": "GA"
+        },
+        {
+            "date": "2026-12-11T22:55:01.000Z",
+            "product": "Credit reporting or other personal consumer reports",
+            "issue": "Problem with fraud alerts or security freezes",
+            "state": "IL"
+        },
+        {
+            "date": "2026-12-11T21:15:27.000Z",
+            "product": "Credit reporting or other personal consumer reports",
+            "issue": "Problem with fraud alerts or security freezes",
+            "state": "TX"
+        },
+        {
+            "date": "2026-12-11T21:08:19.000Z",
+            "product": "Credit reporting or other personal consumer reports",
+            "issue": "Problem with fraud alerts or security freezes",
+            "state": "TX"
+        },
         {
             "date": "2026-12-11T21:07:13.000Z",
             "product": "Money transfer, virtual currency, or money service",
@@ -21,16 +63,46 @@
             "state": "IL"
         },
         {
+            "date": "2026-12-11T19:49:02.000Z",
+            "product": "Credit reporting or other personal consumer reports",
+            "issue": "Problem with fraud alerts or security freezes",
+            "state": "FL"
+        },
+        {
             "date": "2026-12-11T19:21:38.000Z",
             "product": "Credit reporting or other personal consumer reports",
             "issue": "Problem with fraud alerts or security freezes",
             "state": "NJ"
         },
         {
+            "date": "2026-12-11T18:35:36.000Z",
+            "product": "Credit reporting or other personal consumer reports",
+            "issue": "Problem with fraud alerts or security freezes",
+            "state": "WI"
+        },
+        {
             "date": "2026-12-11T18:04:56.000Z",
             "product": "Credit reporting or other personal consumer reports",
             "issue": "Problem with fraud alerts or security freezes",
             "state": "TX"
+        },
+        {
+            "date": "2026-12-11T18:00:40.000Z",
+            "product": "Credit reporting or other personal consumer reports",
+            "issue": "Problem with fraud alerts or security freezes",
+            "state": "TX"
+        },
+        {
+            "date": "2026-12-11T17:41:37.000Z",
+            "product": "Credit reporting or other personal consumer reports",
+            "issue": "Problem with fraud alerts or security freezes",
+            "state": "IL"
+        },
+        {
+            "date": "2026-12-11T17:27:53.000Z",
+            "product": "Credit reporting or other personal consumer reports",
+            "issue": "Problem with fraud alerts or security freezes",
+            "state": "OH"
         },
         {
             "date": "2026-12-11T17:23:19.000Z",
@@ -55,6 +127,12 @@
             "product": "Credit reporting or other personal consumer reports",
             "issue": "Problem with fraud alerts or security freezes",
             "state": "TX"
+        },
+        {
+            "date": "2026-12-11T05:58:45.000Z",
+            "product": "Credit reporting or other personal consumer reports",
+            "issue": "Problem with fraud alerts or security freezes",
+            "state": "OH"
         },
         {
             "date": "2026-12-11T03:45:25.000Z",
@@ -223,84 +301,6 @@
             "product": "Money transfer, virtual currency, or money service",
             "issue": "Fraud or scam",
             "state": "AZ"
-        },
-        {
-            "date": "2026-12-10T13:04:31.000Z",
-            "product": "Money transfer, virtual currency, or money service",
-            "issue": "Fraud or scam",
-            "state": "AZ"
-        },
-        {
-            "date": "2026-12-10T12:59:04.000Z",
-            "product": "Money transfer, virtual currency, or money service",
-            "issue": "Fraud or scam",
-            "state": "NY"
-        },
-        {
-            "date": "2026-12-10T12:32:37.000Z",
-            "product": "Credit reporting or other personal consumer reports",
-            "issue": "Problem with fraud alerts or security freezes",
-            "state": "AZ"
-        },
-        {
-            "date": "2026-12-10T11:04:29.000Z",
-            "product": "Credit reporting or other personal consumer reports",
-            "issue": "Problem with fraud alerts or security freezes",
-            "state": "GA"
-        },
-        {
-            "date": "2026-12-10T10:59:55.000Z",
-            "product": "Credit reporting or other personal consumer reports",
-            "issue": "Problem with fraud alerts or security freezes",
-            "state": "GA"
-        },
-        {
-            "date": "2026-12-10T09:01:49.000Z",
-            "product": "Credit reporting or other personal consumer reports",
-            "issue": "Problem with fraud alerts or security freezes",
-            "state": "CA"
-        },
-        {
-            "date": "2026-12-10T09:01:48.000Z",
-            "product": "Credit reporting or other personal consumer reports",
-            "issue": "Problem with fraud alerts or security freezes",
-            "state": "CA"
-        },
-        {
-            "date": "2026-12-10T06:35:22.000Z",
-            "product": "Credit reporting or other personal consumer reports",
-            "issue": "Problem with fraud alerts or security freezes",
-            "state": "TX"
-        },
-        {
-            "date": "2026-12-10T06:30:30.000Z",
-            "product": "Credit reporting or other personal consumer reports",
-            "issue": "Problem with fraud alerts or security freezes",
-            "state": null
-        },
-        {
-            "date": "2026-12-10T00:12:57.000Z",
-            "product": "Credit reporting or other personal consumer reports",
-            "issue": "Problem with fraud alerts or security freezes",
-            "state": "MO"
-        },
-        {
-            "date": "2026-12-10T00:10:04.000Z",
-            "product": "Credit reporting or other personal consumer reports",
-            "issue": "Problem with fraud alerts or security freezes",
-            "state": "IN"
-        },
-        {
-            "date": "2026-12-09T21:57:47.000Z",
-            "product": "Credit reporting or other personal consumer reports",
-            "issue": "Problem with fraud alerts or security freezes",
-            "state": "IL"
-        },
-        {
-            "date": "2026-12-09T18:48:20.000Z",
-            "product": "Credit reporting or other personal consumer reports",
-            "issue": "Problem with fraud alerts or security freezes",
-            "state": "MA"
         }
     ]
 }
