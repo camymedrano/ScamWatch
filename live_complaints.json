@@ -1,7 +1,13 @@
 {
-    "last_updated": "2026-12-13T12:54:07.091364+00:00",
+    "last_updated": "2026-12-14T13:31:56.728383+00:00",
     "source": "CFPB Consumer Complaint Database",
     "complaints": [
+        {
+            "date": "2026-12-13T22:55:41.000Z",
+            "product": "Credit reporting or other personal consumer reports",
+            "issue": "Problem with fraud alerts or security freezes",
+            "state": "SC"
+        },
         {
             "date": "2026-12-12T04:35:18.000Z",
             "product": "Credit reporting or other personal consumer reports",
@@ -295,12 +301,6 @@
             "product": "Credit reporting or other personal consumer reports",
             "issue": "Problem with fraud alerts or security freezes",
             "state": "TX"
-        },
-        {
-            "date": "2026-12-10T13:20:29.000Z",
-            "product": "Money transfer, virtual currency, or money service",
-            "issue": "Fraud or scam",
-            "state": "AZ"
         }
     ]
 }
