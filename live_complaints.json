@@ -1,7 +1,31 @@
 {
-    "last_updated": "2026-12-26T12:26:06.476705+00:00",
+    "last_updated": "2026-12-28T12:38:06.555171+00:00",
     "source": "CFPB Consumer Complaint Database",
     "complaints": [
+        {
+            "date": "2026-12-27T23:08:50.000Z",
+            "product": "Credit reporting or other personal consumer reports",
+            "issue": "Problem with fraud alerts or security freezes",
+            "state": "CO"
+        },
+        {
+            "date": "2026-12-27T00:34:01.000Z",
+            "product": "Credit reporting or other personal consumer reports",
+            "issue": "Problem with fraud alerts or security freezes",
+            "state": "RI"
+        },
+        {
+            "date": "2026-12-26T22:53:09.000Z",
+            "product": "Credit reporting or other personal consumer reports",
+            "issue": "Problem with fraud alerts or security freezes",
+            "state": "FL"
+        },
+        {
+            "date": "2026-12-26T22:14:43.000Z",
+            "product": "Credit reporting or other personal consumer reports",
+            "issue": "Problem with fraud alerts or security freezes",
+            "state": "FL"
+        },
         {
             "date": "2026-12-26T00:38:02.000Z",
             "product": "Credit reporting or other personal consumer reports",
@@ -277,30 +301,6 @@
             "product": "Credit reporting or other personal consumer reports",
             "issue": "Problem with fraud alerts or security freezes",
             "state": "WI"
-        },
-        {
-            "date": "2026-12-22T20:05:29.000Z",
-            "product": "Credit reporting or other personal consumer reports",
-            "issue": "Problem with fraud alerts or security freezes",
-            "state": "CA"
-        },
-        {
-            "date": "2026-12-22T19:55:49.000Z",
-            "product": "Credit reporting or other personal consumer reports",
-            "issue": "Problem with fraud alerts or security freezes",
-            "state": "TN"
-        },
-        {
-            "date": "2026-12-22T18:00:46.000Z",
-            "product": "Credit reporting or other personal consumer reports",
-            "issue": "Problem with fraud alerts or security freezes",
-            "state": "KS"
-        },
-        {
-            "date": "2026-12-22T17:59:18.000Z",
-            "product": "Credit reporting or other personal consumer reports",
-            "issue": "Problem with fraud alerts or security freezes",
-            "state": "CA"
         }
     ]
 }
